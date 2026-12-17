@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.njtech.tliaswebmanagement.mapper.DeptMapper">
+    <!-- 目标：查 dept 表，如果 name 不为空就做 like 模糊匹配，按 update_time 倒序排 -->
+    <select id="findPage" resultType="www.njtech.tliaswebmanagement.pojo.Dept">
+        select * from dept d
+        <where>
+            <if test="name != null and name != ''">
+                and d.name like concat('%', #{name}, '%')
+            </if>
+            <if test="id != null">
+                and d.id = #{id}
+            </if>
+            <if test="createTime != null and createTime != null">
+                and d.create_time between #{createTime} and #{endTime}
+            </if>
+           <if test="updateTime != null and updateEndTime != null">
+                and d.update_time between #{updateTime} and #{updateEndTime}
+            </if>
+            </where>
+        order by d.update_time desc
+    </select>
+
+    <!--判断 name 和 updateTime 不为空才更新，注意每个字段后面要带英文逗号 ,，<set> 标签会自动帮你去掉多余的末尾逗号-->
+    <update id="update" parameterType="www.njtech.tliaswebmanagement.pojo.Dept">
+        update dept d
+        <set>
+            name = #{name},
+            update_time = #{updateTime}
+        </set>
+        where d.id = #{id}
+    </update>
+    </mapper>
+
+
