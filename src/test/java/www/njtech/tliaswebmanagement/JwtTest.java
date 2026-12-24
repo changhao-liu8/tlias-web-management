@@ -17,7 +17,7 @@ public class JwtTest {
     @Test
     public void  testGenerateJwt() {
         Map<String,Object> dataMap = new HashMap<>();
-        final String SIGN_KEY = "njtechTliasSecretKey";
+        final String SIGN_KEY = "demoTestJwtSecretKey";;
         final Long EXPIRE = 43200000L;
         dataMap.put("id",1);
         dataMap.put("username","admin");
@@ -39,7 +39,7 @@ public class JwtTest {
         String token = "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiJ9.Za2jRPrAVjF-590WGCssK2w2_Twl9jKymEq7lrt1KyA";
 
         Claims claims = Jwts.parser()
-                .setSigningKey("njtechTliasSecretKey") // 密钥必须和生成时一模一样
+                .setSigningKey("demoTestJwtSecretKey") // 密钥必须和生成时一模一样
                 .parseClaimsJws(token)         // 校验签名和过期时间（非法会直接报错）
                 .getBody();                    // 取出当初存进去的 dataMap 数据
 

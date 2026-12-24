@@ -14,7 +14,14 @@ public class JwtUtils {
     //private的常量，只能在类内部使用
     //final的常量，不能被修改，只能在定义时赋值一次
     //static的常量，可以在类内部和外部使用
-    private static final String SIGN_KEY = "njtechTliasSecretKey";
+
+    private static String loadSignKey() {
+        String key = System.getenv("JWT_SECRET");
+        if (key == null || key.isBlank()) {
+            throw new IllegalStateException("未读到环境变量 JWT_SECRET，请检查 IDEA Run Configurations");
+        }
+        return key;
+    }
     private static final Long EXPIRE = 43200000L; // 12小时（毫秒）
 
     /**
@@ -24,7 +31,7 @@ public class JwtUtils {
     public static String generateJwt(Map<String, Object> claims) {
         return Jwts.builder()
                 .addClaims(claims)
-                .signWith(SignatureAlgorithm.HS256, SIGN_KEY)
+                .signWith(SignatureAlgorithm.HS256, System.getenv("JWT_SECRET"))
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRE))
                 .compact();
     }
@@ -41,7 +48,7 @@ public class JwtUtils {
         //parseClaimsJws(jwt) 解析 JWT 令牌，返回一个 Claims 对象
         //getBody() 获取 Claims 对象的主体，即包含用户信息的 JSON 对象
         return Jwts.parser()
-                .setSigningKey(SIGN_KEY)
+                .setSigningKey(System.getenv("JWT_SECRET"))
                 .parseClaimsJws(jwt)
                 .getBody();
     }
